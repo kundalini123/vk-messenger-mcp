@@ -1,0 +1,35 @@
+# Build and local environments
+.tmp/
+.runtime/
+.venv/
+**/bin/
+**/obj/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.cache/
+.coverage
+.pytest_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store
+
+# Local sessions, exports, credentials and test artifacts
+.env
+.env.*
+*.pem
+*.p12
+*.key
+*session*.json
+token*.json
+credentials*.json
+*.sqlite*
+*.db*
+*.log
+*.jsonl
+*.zip
+private/
+data/
+downloads/
+exports/

@@ -1,0 +1,10 @@
+#!/bin/zsh
+set -eu
+umask 077
+root=${0:A:h}
+unset DEBUG PWDEBUG PLAYWRIGHT_DEBUG_LOG PYTHONPATH PYTHONHOME
+if [[ ! -x "$root/.venv/bin/python" || ! -x "$root/execution/bridge/bin/Release/net10.0/vkmsg-bridge" ]]; then
+    print -u2 "Требуется установка через uv sync --frozen и python3 execution/build_bridge.py"
+    exit 2
+fi
+exec "$root/.venv/bin/python" -s -B "$root/execution/vk_cli.py" "$@"
